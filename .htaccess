@@ -1,0 +1,9 @@
+# Keep setup files and the database folder away from browsers (Apache / XAMPP)
+Options -Indexes
+<FilesMatch "^(config(\.sample)?\.php)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(tests)/ - [F]
+</IfModule>
